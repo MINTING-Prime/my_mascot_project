@@ -1,0 +1,269 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.subtitle {
+    color: #666;
+    margin-top: 10px;
+}
+
+/* 看板娘区域 */
+.mascot-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.mascot-container {
+    position: relative;
+    display: inline-block;
+}
+
+.mascot-image-wrapper {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.mascot-img {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    border: 5px solid #ffccd5;
+    background: white;
+}
+
+.mascot-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px rgba(255, 105, 180, 0.3);
+}
+
+.mascot-name-tag {
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff6b8b;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* 对话气泡 */
+.speech-bubble {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 15px 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+    max-width: 300px;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 0.5s;
+}
+
+.speech-bubble.new-message {
+    animation: bounceIn 0.3s ease;
+}
+
+.speech-bubble.thinking .bubble-content::after {
+    content: '...';
+    animation: dots 1.5s infinite;
+}
+
+.bubble-content {
+    font-size: 14px;
+    line-height: 1.4;
+    color: #333;
+}
+
+.bubble-tail {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid white;
+}
+
+/* 情绪指示器 */
+.mood-indicator {
+    margin-top: 30px;
+    font-size: 16px;
+    color: #555;
+}
+
+#currentMood {
+    font-weight: bold;
+    color: #ff6b8b;
+}
+
+/* 对话控制区 */
+.chat-section {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.chat-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#chatInput {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+#chatInput:focus {
+    outline: none;
+    border-color: #ff6b8b;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#sendButton {
+    background: #4dabf7;
+    color: white;
+}
+
+#sendButton:hover {
+    background: #339af0;
+}
+
+#clearButton {
+    background: #ffa8a8;
+    color: white;
+}
+
+#clearButton:hover {
+    background: #ff8787;
+}
+
+/* 快捷按钮 */
+.quick-actions {
+    margin-bottom: 25px;
+}
+
+.quick-actions p {
+    margin-bottom: 10px;
+    color: #666;
+}
+
+.quick-btn {
+    margin-right: 10px;
+    margin-bottom: 10px;
+    background: #e9ecef;
+    color: #495057;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.quick-btn:hover {
+    background: #dee2e6;
+}
+
+/* 对话历史 */
+.chat-history {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 15px;
+    background: white;
+}
+
+.chat-message {
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    border-radius: 15px;
+    max-width: 80%;
+}
+
+.user-message {
+    background: #d0ebff;
+    margin-left: auto;
+    text-align: right;
+}
+
+.bot-message {
+    background: #ffec99;
+}
+
+/* 页脚 */
+footer {
+    margin-top: 40px;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+}
+
+.hint {
+    margin-top: 10px;
+    color: #4dabf7;
+    font-style: italic;
+}
+
+/* 动画 */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, 10px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes bounceIn {
+    0% { transform: translateX(-50%) scale(0.8); }
+    70% { transform: translateX(-50%) scale(1.05); }
+    100% { transform: translateX(-50%) scale(1); }
+}
+
+@keyframes dots {
+    0%, 20% { content: '.'; }
+    40%, 60% { content: '..'; }
+    80%, 100% { content: '...'; }
+}

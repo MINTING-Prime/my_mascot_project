@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能看板娘 - 小芙</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ initial_image }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 欢迎来到我们的智能看板娘测试页</h1>
+            <p class="subtitle">点击小芙和她聊天吧！她会根据心情变换表情哦~</p>
+        </header>
+
+        <main>
+            <!-- 看板娘展示区 -->
+            <div class="mascot-section">
+                <div class="mascot-container">
+                    <!-- 看板娘形象 - 点击可切换表情 -->
+                    <div class="mascot-image-wrapper">
+                        <img id="mascotImage"
+                             src="{{ initial_image }}"
+                             alt="看板娘小芙"
+                             class="mascot-img"
+                             data-current-mood="normal"
+                             data-images='{{ mascot_images | tojson | safe }}'>
+                        <div class="mascot-name-tag">小芙</div>
+                    </div>
+
+                    <!-- 对话气泡 -->
+                    <div class="speech-bubble" id="speechBubble">
+                        <div class="bubble-content" id="bubbleContent">
+                            你好呀！我是小芙，点击我或者输入文字和我聊天吧！
+                        </div>
+                        <div class="bubble-tail"></div>
+                    </div>
+                </div>
+
+                <!-- 情绪指示器 -->
+                <div class="mood-indicator">
+                    <span>当前心情：</span>
+                    <span id="currentMood">😊 普通</span>
+                </div>
+            </div>
+
+            <!-- 对话控制区 -->
+            <div class="chat-section">
+                <div class="chat-controls">
+                    <input type="text"
+                           id="chatInput"
+                           placeholder="输入你想对小芙说的话..."
+                           autocomplete="off">
+                    <button id="sendButton">发送</button>
+                    <button id="clearButton">清空对话</button>
+                </div>
+
+                <div class="quick-actions">
+                    <p>快捷短语：</p>
+                    <button class="quick-btn" data-msg="你好！">打招呼</button>
+                    <button class="quick-btn" data-msg="讲个笑话吧">讲笑话</button>
+                    <button class="quick-btn" data-msg="今天天气怎么样">问天气</button>
+                    <button class="quick-btn" data-msg="再见啦">道别</button>
+                </div>
+
+                <!-- 对话历史（可选） -->
+                <div class="chat-history" id="chatHistory">
+                    <!-- 对话记录会动态添加到这里 -->
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>技术栈：Python Flask + 大模型API + HTML/CSS/JavaScript</p>
+            <p class="hint">💡 提示：直接点击看板娘图片可以切换她的表情哦！</p>
+        </footer>
+    </div>
+
+    <!-- 加载JavaScript文件 -->
+    <script src="{{ url_for('static', filename='js/mascot.js') }}"></script>
+</body>
+</html>
